@@ -1,94 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>B.N.R. Homeopathy | Doctors</title>
-  <meta name="description" content="Compassionate, holistic homeopathic care — consultations for chronic and acute concerns." />
-  <meta name="robots" content="index,follow" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Doctor | B.N.R. Homoeopathy Clinic</title>
+  <meta name="description" content="Meet Dr. Kishor Kumar, BHMS (GHMCH), Reg. No. H0088 — Homoeopathic Physician at B.N.R. Homoeopathy Clinic, Giridih." />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <meta property="og:title" content="B.N.R. Homeopathy" />
-  <meta property="og:description" content="Compassionate, holistic homeopathic care — consultations for chronic and acute concerns." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.example.com" />
-  <meta property="og:image" content="https://www.example.com/assets/img/og-image.png" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-3" href="index.html">
+        <img src="logo/logo.png" alt="B.N.R. Homoeopathy Logo" style="height: 50px; width: 50px; object-fit: contain;" />
+        <div class="d-flex flex-column">
+          <span class="brand-title">B.N.R. HOMOEOPATHY</span>
+          <span class="brand-sub">Serving Towards Humanity • Est. 2025</span>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="doctors.html">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a href="appointment.html" class="btn btn-gold btn-sm px-3"><i class="bi bi-calendar-check-fill me-1"></i> Book Consultation</a>
+      </div>
+    </div>
+  </nav>
 
-<header class="site-header">
-  <div class="container nav">
-    <a class="logo" href="index.html" aria-label="B.N.R. Homoeopathy home">
-      <img src="assets/img/logo.svg" alt="B.N.R. Homoeopathy logo" width="40" height="40" />
-      <span>B.N.R. Homoeopathy</span>
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu">☰</button>
-    <nav id="primary-nav" class="primary-nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="doctors.html">Doctors</a>
-      <a href="appointment.html" class="btn btn-primary">Book</a>
-      <a href="contact.html">Contact</a>
-      <a href="faq.html">FAQ</a>
-    </nav>
-  </div>
-</header>
+  <header class="subpage-hero">
+    <div class="container">
+      <span class="eyebrow-pill on-dark mb-3">Medical Leadership</span>
+      <h1>Our Practitioners</h1>
+      <p class="lead mb-0">Dedicated classical homoeopathic physician serving Chadhewa, Suriya, and Giridih.</p>
+    </div>
+  </header>
 
-<main class="page container content">
-  <h1>Our Practitioners</h1>
-  <article class="profile">
-    <img class="avatar" src="assets/img/drkishor.jpg" alt="Doctor portrait placeholder" />
-    <div>
-      <h2>DR. KISHOR KUMAR, BHMS</h2>
-      <p>Pro.Registration No.: <em>(1065/24)</em></p>
-      <p>Brief bio: Myself Dr. Kishor Kumar, I completed my BHMS degree from only gov. homoeopathic college in jharkhand named as GHMCH(Government Homoeopathic Medical College & hospital in sep. 2024
-      Now I open B.N.R HOMOEOPATHY a clinic in Main chowk chadhewa</p>
-      <ul>
-        <li>Education: BHMS — <em>(GHMCH, 2024)</em></li>
-        <li>Memberships: <em>(e.g., Jharkhand councils)</em></li>
-        <li>Languages: <em>(e.g., English, Hindi, Native)</em></li>
-      </ul>
+  <main class="py-5 bg-ivory">
+    <div class="container py-3">
+      <div class="doctor-showcase-card p-4 p-lg-5 text-white">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-5 text-center">
+            <img src="images/doctors/dr-kishor-poster.jpg" alt="Dr. Kishor Kumar BHMS (GHMCH)" class="img-fluid rounded-4 shadow-lg" style="border: 1.5px solid rgba(212,175,55,0.5);" />
+          </div>
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="doctor-cred-pill"><i class="bi bi-award"></i> BHMS (GHMCH)</span>
+              <span class="doctor-cred-pill"><i class="bi bi-patch-check"></i> Reg. No.: H0088</span>
+            </div>
+            <h2 class="display-6 fw-bold gold-gradient-text mb-2">Dr. Kishor Kumar</h2>
+            <p class="text-white-50 fw-semibold mb-3">Homoeopathic Physician &amp; Founder, B.N.R. Homoeopathy</p>
+            <p style="color: rgba(255,255,255,0.85);">
+              Dr. Kishor Kumar completed his BHMS degree from Government Homoeopathic Medical College &amp; Hospital (GHMCH), Jharkhand’s premier government homoeopathic medical institution. With a focus on root-cause constitutional healing, he founded B.N.R. Homoeopathy at Main Chowk, Chadhewa to provide accessible, compassionate care.
+            </p>
+            <ul class="d-grid gap-2 small mb-4" style="color: rgba(255,255,255,0.85);">
+              <li><strong>Education:</strong> BHMS — Government Homoeopathic Medical College &amp; Hospital (GHMCH)</li>
+              <li><strong>Registration No.:</strong> H0088</li>
+              <li><strong>Languages:</strong> Hindi, English</li>
+              <li><strong>Clinic Timings:</strong> Mon–Sat, 09:00 AM – 01:00 PM &amp; 02:00 PM – 07:00 PM</li>
+            </ul>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="appointment.html" class="btn btn-gold">Schedule a Consultation</a>
+              <a href="tel:+917004370672" class="btn btn-outline-gold">Call +91 7004370672</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </article>
-</main>
+  </main>
 
-<footer class="site-footer">
-  <div class="container grid footer-grid">
-    <div>
-      <h3>B.N.R. Homeopathy</h3>
-      <p>Compassionate, holistic homeopathic care — consultations for chronic and acute concerns.</p>
-      <p><strong>Phone:</strong> <a href="tel:+91-7004370672">+91-7004370672</a><br/>
-         <strong>Email:</strong> <a href="mailto:bnrhomeopathy@gmail.com">bnrhomeopathy@gmail.com</a></p>
-      <p><strong>Address:</strong> Kasiyadih Chadhewa,Giridih, Jharkhand 825322</p>
+  <footer class="site-footer-luxury pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <h5>B.N.R. HOMOEOPATHY</h5>
+          <p class="small text-white-50">Compassionate, holistic homoeopathic care for chronic and acute concerns.</p>
+          <p class="small mb-1"><strong class="text-white">Phone:</strong> <a href="tel:+917004370672">+91 7004370672</a>, <a href="tel:+918709438009">+91 8709438009</a></p>
+          <p class="small mb-1"><strong class="text-white">Email:</strong> <a href="mailto:bnrhomoeopathy@gmail.com">bnrhomoeopathy@gmail.com</a></p>
+          <p class="small mb-0"><strong class="text-white">Address:</strong> Main Chowk, Chadhewa, Kasiyadih, Suriya, Giridih, Jharkhand 825322</p>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="h6 text-uppercase fw-bold mb-3">Clinic Hours</h5>
+          <p class="small mb-1">Mon – Sat: <span class="text-gold">09:00–13:00, 14:00–19:00</span></p>
+          <p class="small mb-0">Sunday: <span class="text-gold">Closed</span></p>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="h6 text-uppercase fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled small d-grid gap-1">
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="services.html">Conditions We Treat</a></li>
+            <li><a href="about.html">Our Holistic Approach</a></li>
+            <li><a href="poster-hindi.html" target="_blank" rel="noopener">Official Hindi Poster</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top border-secondary mt-4 pt-3 text-center">
+        <p class="small text-white-50 mb-0">&copy; <span id="year">2026</span> B.N.R. Homoeopathy. All rights reserved.</p>
+      </div>
     </div>
-    <div>
-      <h4>Hours</h4>
-      <ul class="hours">
-        <li><span>Mon-Fri</span><span>10:00–13:00, 17:00–20:00</span></li><li><span>Sat</span><span>10:00–14:00</span></li><li><span>Sun</span><span>Closed</span></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Quick links</h4>
-      <ul class="links">
-        <li><a href="appointment.html">Book appointment</a></li>
-        <li><a href="services.html">Conditions we see</a></li>
-        <li><a href="about.html">Our approach</a></li>
-        <li><a href="faq.html">FAQs</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="container tinyprint">
-    <p>© <span id="year"></span> B.N.R. Homeopathy. All rights reserved. For medical emergencies, call your local emergency number or visit the nearest hospital.</p>
-  </div>
-</footer>
-<script src="assets/js/main.js"></script>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-

@@ -1,1002 +1,747 @@
-/* Custom CSS for BNR Homeopathy */
+/* ==========================================================================
+   B.N.R. HOMOEOPATHY — Modernized Luxury Navy & Gold Design System
+   Matched to the official circular navy-and-gold clinic logo
+   ========================================================================== */
 
-/* --- General & Navbar Styles --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy-950: #07101d;
+  --navy-900: #0d1b2f;
+  --navy-800: #142744;
+  --navy-700: #1e375d;
+  --gold-200: #fbf0c4;
+  --gold-300: #f7e396;
+  --gold-400: #e6c45a;
+  --gold-500: #d4af37;
+  --gold-600: #a67c1e;
+  --gold-700: #856112;
+  --ivory-50: #fcfaf4;
+  --ivory-100: #f5efe0;
+  --ivory-200: #ebe1ca;
+  --ink-900: #0e1a2b;
+  --ink-700: #2c3a4f;
+  --ink-500: #5b677a;
+  --border-gold: rgba(212, 175, 55, 0.30);
+  --shadow-sm: 0 6px 20px rgba(8, 17, 30, 0.06);
+  --shadow-md: 0 14px 36px rgba(8, 17, 30, 0.10);
+  --shadow-lg: 0 22px 54px rgba(8, 17, 30, 0.18);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+section,
+header,
+main,
+footer {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 body {
-    font-family: Arial, sans-serif; /* Use a suitable font */
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--ivory-50);
+  color: var(--ink-900);
+  line-height: 1.65;
+  overflow-x: clip;
 }
 
-.navbar-brand:focus, .navbar-brand:hover{
- color:#fade6d;
+h1, h2, h3, .font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.01em;
 }
+
+.font-brand {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+/* --- Gold Gradient Text & Utility Classes --- */
+.text-gold {
+  color: var(--gold-500) !important;
+}
+.text-gold-deep {
+  color: var(--gold-600) !important;
+}
+.text-navy {
+  color: var(--navy-900) !important;
+}
+.bg-navy {
+  background-color: var(--navy-900) !important;
+}
+.bg-ivory {
+  background-color: var(--ivory-50) !important;
+}
+.bg-cream {
+  background-color: var(--ivory-100) !important;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fff3c4 0%, #e7c258 48%, #b9891e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  color: var(--gold-600);
+}
+.eyebrow-pill.on-dark {
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-300);
+}
+
+.section-heading {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.15;
+}
+
+/* --- Buttons --- */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 55%, var(--gold-600) 100%);
+  color: var(--navy-950) !important;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 0.72rem 1.65rem;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.38);
+  filter: brightness(1.04);
+}
+
+.btn-navy {
+  background-color: var(--navy-900);
+  color: var(--gold-300) !important;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.72rem 1.65rem;
+  transition: all 0.22s ease;
+}
+.btn-navy:hover {
+  background-color: var(--navy-800);
+  border-color: var(--gold-400);
+  transform: translateY(-2px);
+}
+
+.btn-outline-gold {
+  background: transparent;
+  color: var(--gold-300) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.7rem 1.55rem;
+  transition: all 0.22s ease;
+}
+.btn-outline-gold:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--gold-300);
+}
+
+/* --- Top Utility Bar --- */
+.top-utility-bar {
+  background-color: var(--navy-950);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+.top-utility-bar a {
+  color: var(--gold-300);
+  text-decoration: none;
+}
+.top-utility-bar a:hover {
+  color: #ffffff;
+}
+.social-icon-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--gold-300);
+  transition: all 0.2s ease;
+}
+.social-icon-sm:hover {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+/* --- Navbar --- */
 .custom-navbar {
-    border-bottom: 1px solid #eee; /* Subtle separator */
+  background: rgba(13, 27, 47, 0.96) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+.navbar-brand .brand-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-300);
+  line-height: 1.1;
+}
+.navbar-brand .brand-sub {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.04em;
+}
+.custom-navbar .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.86);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.custom-navbar .navbar-nav .nav-link:hover,
+.custom-navbar .navbar-nav .nav-link.active {
+  color: var(--gold-300);
+  background: rgba(212, 175, 55, 0.10);
+}
+.custom-navbar .dropdown-menu {
+  background-color: var(--navy-800);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 0.45rem;
+}
+.custom-navbar .dropdown-item {
+  color: rgba(255, 255, 255, 0.88);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.custom-navbar .dropdown-item:hover {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold-300);
+}
+.navbar-toggler {
+  border-color: rgba(212, 175, 55, 0.45);
 }
 
-.navbar-nav .nav-link {
-    font-weight: 500;
-    color: #333;
-    padding: 0.5rem 1rem;
+/* --- Hero Section --- */
+.hero-luxury {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(212, 175, 55, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(212, 175, 55, 0.12) 0%, transparent 38%),
+    linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 58%, #132846 100%);
+  color: #ffffff;
+  padding: 4.5rem 0 4.5rem;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+}
+.hero-luxury h1 {
+  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #ffffff;
+}
+.hero-lead {
+  color: rgba(255, 255, 255, 0.80);
+  font-size: 1.08rem;
+  max-width: 560px;
+}
+.hero-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+.hero-trust-item strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--gold-300);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.hero-trust-item span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.74);
 }
 
-.navbar-nav .nav-link:hover {
-    color: #007bff; /* Example hover color */
+.hero-poster-frame {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  border-radius: 22px;
+  padding: 10px;
+  background: linear-gradient(145deg, rgba(247, 227, 150, 0.55), rgba(166, 124, 30, 0.25));
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+}
+.hero-poster-frame img {
+  width: 100%;
+  border-radius: 15px;
+  display: block;
+}
+.hero-floating-badge {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--navy-950);
+  border: 1px solid var(--gold-500);
+  color: var(--gold-300);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.appointment-btn {
-    border-color: #dc3545; /* Bootstrap danger color for a pop of red */
-    color: #dc3545;
-    transition: all 0.3s ease;
+/* --- Page Hero (Subpages) --- */
+.subpage-hero {
+  background:
+    radial-gradient(circle at 85% 25%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+    linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+  color: #ffffff;
+  padding: 3.5rem 0;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+}
+.subpage-hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  color: #ffffff;
+}
+.subpage-hero p {
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.appointment-btn:hover {
-    background-color: #dc3545;
-    color: white;
+/* --- About Clinic Section --- */
+.about-clinic-section {
+  background-color: var(--ivory-50);
 }
-.carousel-inner .carousel-item img{
-    width:100%;
-    height:500px;
+.collage-modern {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
 }
-
-.carousel-inner .carousel-item .carousel-caption{
-	color: #fade6d;
+.collage-modern .img-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-md);
+  position: relative;
 }
-/* --- Hero Section Styles --- */
-.hero-section {
-    height: 90vh; /* Adjust height as needed */
-    position: relative;
-    overflow: hidden;
+.collage-modern .img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-
-.hero-left {
-    background-color: #213045; /* Dark blue color from the image */
-    color: white;
+.collage-tall {
+  height: 390px;
 }
-
-
-.hero-right {
-    /* Define a transition for a smooth visual effect */
-    transition: background-image 0.5s ease-in-out; 
-    
-    /* These properties are crucial for background images */
-    background-size: cover;
-    background-position: center;
+.collage-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
-.view-services-btn {
-    border-color: white;
-    font-size: 1.1rem;
-    padding: 0.75rem 2rem;
-    border-width: 2px;
+.collage-short {
+  height: 186px;
 }
-
-.view-services-btn:hover {
-    background-color: white;
-    color: #213045;
+.video-play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 17, 30, 0.38);
+  color: var(--gold-300);
+  font-size: 2.6rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
 }
-
-/* --- Navigation Arrows (Slider functionality is simulated) --- */
-.arrow-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.4);
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    font-size: 1.5rem;
-    cursor: pointer;
-    z-index: 10;
-    transition: background 0.3s;
+.video-play-btn:hover {
+  background: rgba(8, 17, 30, 0.56);
+  color: #ffffff;
 }
 
-.arrow-btn:hover {
-    background: rgba(0, 0, 0, 0.6);
+/* --- Services Section --- */
+.services-section {
+  background-color: var(--ivory-100);
+  border-top: 1px solid var(--ivory-200);
+  border-bottom: 1px solid var(--ivory-200);
+}
+.service-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-top: 3px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-500);
+}
+.service-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: var(--gold-300);
+  font-size: 1.45rem;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+}
+.card-image-bottom {
+  height: 185px;
+  overflow: hidden;
+}
+.card-image-bottom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.service-card:hover .card-image-bottom img {
+  transform: scale(1.06);
 }
 
-.left-arrow {
-    left: 20px;
+/* --- Feature Cards ("Why BNR") --- */
+.why-section {
+  background-color: var(--ivory-50);
+}
+.feature-card-luxury {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.feature-icon-gold {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--navy-900);
+  color: var(--gold-300);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
 }
 
-.right-arrow {
-    right: 20px;
-}
-/* --- Features/About Section Styles --- */
-.features-section {
-    background-color: #f7f9fc; /* Light background color matching the image */
-}
-
-.ortho-heading {
-    color: #1a2a47; /* Dark blue heading color */
-    line-height: 1.2;
-}
-
-/* Contact Info Styling */
-.phone-icon {
-    font-size: 2.5rem;
-    color: #4a86f7; /* Blue color for the phone icon */
-}
-
-/* Booking Button Styling */
-.booking-btn {
-    background-color: #1a2a47; /* Dark blue button background */
-    border-color: #1a2a47;
-    padding: 0.75rem 2.5rem;
-    font-weight: 500;
-    transition: background-color 0.3s;
-}
-
-.booking-btn:hover {
-    background-color: #2b466c; /* Slightly lighter on hover */
-    border-color: #2b466c;
-}
-
-/* --- Image Collage Styling (The tricky part) --- */
-
-/* Parent container for positioning */
-.image-collage-container {
-    height: 600px; /* Define a fixed height for the collage area on large screens */
-    padding: 0;
-}
-
-/* Base image wrapper (Doctor at Desk) - positioned slightly off-center */
-.main-image-wrapper {
-    position: absolute;
-    top: 50px;
-    left: 45%; /* Start position */
-    transform: translateX(-50%);
-    width: 45%;
-    max-width: 400px; /* Control max size */
-    z-index: 10;
-}
-
-.main-image {
-    border-radius: 15px !important;
-}
-
-/* General overlay image styling for stacking */
-.overlay-image {
-    position: absolute;
-    z-index: 20;
-    overflow: hidden; /* Important for the circular image shapes */
-}
-
-/* Top Right Small Image */
-.top-right-image {
-    top: 0;
-    right: 15%;
-    width: 25%;
-    max-width: 180px;
-    height: 180px;
-    border-radius: 50%; /* Circular mask */
-    background-color: white; /* Fallback */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-.top-right-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Bottom Large Image (Operating Room) */
-.bottom-center-image {
-    bottom: 50px;
-    left: 55%; /* Position relative to the main image */
-    transform: translateX(-50%);
-    width: 45%;
-    max-width: 350px;
-    height: 380px; /* Control height for the shape */
-    border-radius: 50% / 60% 60% 40% 40%; /* Custom blob shape (Adjust percentages for effect) */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    background-color: #1a2a47; /* Fallback/background for the blue overlay */
-}
-.bottom-center-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: inherit; /* Inherit the blob shape */
-}
-
-/* Play Button Overlay (Dark Blue Circle) */
-.play-button-overlay {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100px;
-    height: 100px;
-    background-color: rgba(26, 42, 71, 0.8); /* Semi-transparent dark blue */
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-}
-.play-button-overlay i {
-    font-size: 2rem;
-    color: white;
-}
-/*doctor section start*/
-
-/* --- Meet Our Doctors Section --- */
+/* --- Doctors Section --- */
 .doctors-section {
-    background-color: #f7f9fc; /* Light background similar to the image */
-    /* If you want the subtle white background elements, you'd add background-image and properties here */
-    position: relative;
-    overflow: hidden;
+  background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+  color: #ffffff;
+}
+.doctor-showcase-card {
+  background: linear-gradient(145deg, var(--navy-950), var(--navy-800));
+  border: 1px solid rgba(212, 175, 55, 0.40);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.doctor-cred-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--gold-300);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-/* Doctors section specific heading */
-.doctors-heading {
-    color: #1a2a47; /* Dark blue heading */
+/* --- Stats Banner --- */
+.stats-card-luxury {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-radius: var(--radius-lg);
+  color: #ffffff;
+  box-shadow: var(--shadow-lg);
 }
-
-/* Doctor Card Styling */
-.doctor-card {
-    background-color: white;
-    border: none;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    height: 100%; /* Make cards equal height */
-    display: flex;
-    flex-direction: column;
-}
-
-.doctor-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-/* Image container for consistent sizing */
-.doctor-image-container {
-    width: 100%;
-    height: auto; /* Fixed height for doctor images */
-    overflow: hidden;
-    position: relative;
-    /* Ensure only top corners are rounded */
-    border-top-left-radius: 0.25rem; /* Bootstrap's default rounded-top */
-    border-top-right-radius: 0.25rem;
-}
-
-.doctor-image-container img {
-    width: 100%;
-    height: auto;
-    object-fit: cover; /* Cover the area, cropping if necessary */
-    object-position: top center; /* Focus on the top part of the person */
-    display: block;
-}
-
-/* Card body padding and text color */
-.doctor-card .card-body {
-    flex-grow: 1; /* Allows body to take remaining space for equal height */
-    padding-bottom: 2rem; /* More space at bottom */
-}
-
-/* Social Icon Styling */
-.social-icon {
-    width: 35px;
-    height: 35px;
-    font-size: 1rem;
-    color: #888; /* Grey for inactive */
-    background-color: #f0f0f0; /* Light grey background */
-    transition: all 0.3s ease;
-}
-.social-media{
-	
-	padding:5px;
-}
-.social-media .social-icon {
-    width: 25px;
-    height: 25px;
-    font-size: 1rem;
-    color: red; /* Grey for inactive */
-    background-color: black; /* Light grey background */
-    transition: all 0.3s ease;
-}
-.social-icon:hover {
-    color: white;
-    background-color: #4a86f7; /* Blue on hover */
-}
-
-/* --- Optional: Background pattern from the image --- */
-/* This is an attempt to replicate the subtle background element */
-.doctors-section::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('subtle-ortho-bg.png'); /* Replace with a subtle background image if you have one */
-    background-size: cover;
-    background-position: center;
-    opacity: 0.1; /* Very subtle */
-    z-index: 0;
-    pointer-events: none; /* Allows clicks to pass through */
-}
-.doctors-section .container {
-    position: relative; /* Ensure content is above the background effect */
-    z-index: 1;
-}
-/*ende doctor section*/
-
-/* welcome section start */
-
-/* --- Welcome to Akriti Clinic Section --- */
-.welcome-section {
-    background-color: #213045; /* Dark blue background */
-    position: relative;
-    overflow: hidden;
-	height: 550px;
-}
-
-/* Hexagonal background pattern */
-.welcome-section .background-pattern {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    /* Replace with your hexagonal pattern image */
-    background-image: url('hex-pattern.png'); /* You'll need a hexagonal pattern image */
-    background-size: 200px; /* Adjust size of pattern repeats */
-    background-repeat: repeat;
-    opacity: 0.1; /* Very subtle */
-    z-index: 0;
-    pointer-events: none; /* Allows content behind it to be interactive */
-}
-
-/* Ensure content is above the pattern */
-.welcome-section .container {
-    position: relative;
-    z-index: 1;
-}
-
-.welcome-heading {
-    color: white; /* White heading */
-}
-
-/* Adjust text color for better readability on dark background */
-.welcome-section .text-white-75 {
-    color: rgba(255, 255, 255, 0.75) !important;
-}
-
-/* Welcome Button Styling */
-.welcome-btn {
-    background-color: white;
-    color: #213045; /* Dark blue text */
-    border-color: white;
-    padding: 0.75rem 2rem;
-    font-weight: 500;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-.welcome-btn:hover {
-    background-color: #f0f0f0; /* Slightly grey on hover */
-    color: #1a2a47; /* Slightly darker blue text */
-    border-color: #f0f0f0;
-}
-
-/* Image Wrapper for the Surgery Image */
-.welcome-image-wrapper {
-    max-width: 600px; /* Control max width of the image */
-    height: 350px; /* Fixed height for consistency */
-}
-
-.welcome-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensure image covers the area */
-    object-position: center;
-    display: block;
-}
-
-/* Responsive adjustments */
-@media (max-width: 991.98px) {
-    .welcome-section .text-content {
-        text-align: center; /* Center text on smaller screens */
-        padding-right: 15px !important; /* Reset padding */
-        padding-left: 15px !important; /* Reset padding */
-    }
-    .welcome-section .btn {
-        margin: 0 auto; /* Center button */
-        display: block;
-        width: fit-content;
-    }
-    .welcome-image-wrapper {
-        max-width: 100%; /* Full width on small screens */
-        height: 250px; /* Adjust height */
-        margin: 0 auto; /* Center image */
-    }
-}
-
-/* end welcome section */
-
-/* --- Stats and Services Section --- */
-.stats-services-section {
-    background-color: #ffffff; /* White background for the section */
-    position: relative;
-    overflow: hidden;
-}
-
-/* Background dots for the whole section (similar to the "We love your loved ones" section) */
-.stats-services-section .dots-full-size {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: radial-gradient(circle, #e0f2fe 1px, transparent 1px); /* Light blue dots */
-    background-size: 30px 30px; /* Wider spacing */
-    opacity: 0.8;
-    z-index: 0; /* Keep behind content */
-}
-
-/* Main Statistics Card */
-.stats-card {
-    background-color: white;
-    position: relative;
-    z-index: 5; /* Ensure it sits above the dot pattern */
-}
-
 .stats-number {
-    color: #1a2a47; /* Dark blue number color */
-    font-weight: 700;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.3rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--gold-300);
+}
+.action-tile-dark {
+  background: var(--navy-900);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.action-tile-gold {
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  color: var(--navy-950);
+  border-radius: var(--radius-md);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.action-tile-dark:hover,
+.action-tile-gold:hover {
+  transform: translateY(-4px);
 }
 
-.stats-label {
-    color: #6c757d; /* Standard muted text */
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-/* Vertical separator line between stats */
-.stats-card .border-light-subtle {
-    border-color: #e0f2fe !important; /* Light blue border color */
-    border-width: 1px !important;
-}
-
-
-/* --- Service Box Styling --- */
-.service-box {
-    padding: 1.5rem 2rem !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    width: 100%;
-    position: relative;
-    z-index: 5;
-}
-
-.service-box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-}
-
-.service-box-icon {
-    font-size: 2.5rem;
-    line-height: 1;
-}
-
-/* Dark Blue Box */
-.service-box-dark {
-    background-color: #314467; /* Dark blue color */
-    color: #ffffff;
-}
-
-.service-box-dark .service-box-icon {
-    color: #a4c8ff; /* Lighter blue icon color */
-}
-
-/* Bright Blue Box */
-.service-box-light {
-    background-color: #4a86f7; /* Bright blue color */
-    color: #ffffff;
-}
-
-.service-box-light .service-box-icon {
-    color: #ffffff; /* White icon color */
-}
-
-
-/* Responsive adjustments for the stats card border on mobile */
-@media (max-width: 767.98px) {
-    .stats-card .border-start,
-    .stats-card .border-end {
-        border-left: none !important;
-        border-right: none !important;
-        border-top: 1px solid #e0f2fe !important; /* Add horizontal separator */
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-    }
-    .stats-card .col-md-4:last-child {
-        border-top: none !important; /* Remove separator above the last item */
-    }
-}
-
-
-/* Responsive adjustments */
-@media (max-width: 767.98px) {
-    .doctors-bg-image {
-        height: 150px; /* Reduce height on mobile */
-        margin-top: -20px;
-    }
-    .container-fluid{
-				width:100%;
-				flex-wrap:initial;
-				
-			}
-    .px-5{
-				padding-left:1rem !important;
-				padding-right:1rem !important;
-			}
-            	.fs-3 {
-     font-size: calc(0rem + .6vw) !important; 
-}
-
-.mt-5 {
-    margin-top: 0rem !important; 
-}
-.carousel-indicators{
-    visibility: hidden;
-}
-}
-/* Responsive adjustments for smaller screens (Mobile/Tablet) */
-@media (max-width: 992px) {
-	.container-fluid{
-				width:100%;
-				flex-wrap:initial;
-				
-			}
-			.px-5{
-				padding-left:1rem !important;
-				padding-right:1rem !important;
-			}
-            	.fs-3 {
-     font-size: calc(0rem + .6vw) !important; 
-}
-
-.mt-5 {
-    margin-top: 0rem !important; 
-}
-.carousel-indicators{
-    visibility: hidden;
-}
-    .carousel-inner .carousel-item img{
-        width:100%;
-        height:250px;
-    }
-    .carousel-inner .carousel-item .carousel-caption{
-	
-    font-size:75%;
-}
-    .image-collage-container {
-        height: auto; /* Allow height to collapse */
-        margin-top: 50px;
-    }
-    .main-image-wrapper, .overlay-image {
-        position: static; /* Remove absolute positioning */
-        transform: none;
-        width: 90%; /* Use full width for clarity */
-        max-width: none;
-        margin: 10px auto;
-        border-radius: 15px !important;
-    }
-    .top-right-image, .bottom-center-image {
-        /* Collapse shapes to simple rectangles on mobile */
-        border-radius: 15px; 
-        height: auto;
-    }
-    .play-button-overlay {
-        width: 60px;
-        height: 60px;
-    }
-}
-
-/* On desktop view, adjust arrows to be mostly on the dark blue side, but still visible */
-@media (min-width: 992px) {
-    .left-arrow {
-        left: calc(50% - 60px); /* Moves it slightly onto the dark blue side */
-    }
-    .right-arrow {
-        right: 20px; /* Stays on the image side */
-    }
-}
-
-/* start testimonial section*/
+/* --- Testimonials --- */
 .testimonial-section {
-            background-color: #f8f9fa; /* Light background for the section */
-            padding: 80px 0;
-        }
-
-        .testimonial-heading {
-            color: #343a40; /* Darker text for heading */
-            margin-bottom: 60px;
-        }
-
-        /* Custom styling for the testimonial card */
-        .testimonial-card {
-            background-color: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            padding: 40px;
-            text-align: center;
-            max-width: 700px; /* Constrain width for better readability */
-            margin: auto; /* Center the card */
-            position: relative;
-            min-height: 320px; /* Ensure cards have consistent height */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .testimonial-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 4px solid #0d6efd; /* Bootstrap blue border */
-        }
-
-        .testimonial-quote {
-            font-size: 1.25em;
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            font-style: italic;
-        }
-
-        .testimonial-author {
-            font-weight: bold;
-            color: #333;
-            font-size: 1.1em;
-            margin-bottom: 2px;
-        }
-
-        .testimonial-designation {
-            color: #777;
-            font-size: 0.95em;
-        }
-
-        /* Carousel Customizations */
-        .carousel-indicators [data-bs-target] {
-            background-color: #0d6efd; /* Blue indicators */
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            margin: 0 7px;
-            opacity: 0.6;
-            transition: opacity 0.3s ease;
-        }
-        .carousel-indicators .active {
-            opacity: 1;
-        }
-
-        .carousel-control-prev-icon,
-        .carousel-control-next-icon {
-            background-color: rgba(0, 0, 0, 0.4); /* Darker background for arrows */
-            border-radius: 50%;
-            padding: 15px; /* Increase size of the arrow background */
-        }
-
-        .carousel-control-prev,
-        .carousel-control-next {
-            width: 5%; /* Less width so content is more visible */
-            opacity: 0.8;
-            transition: opacity 0.3s ease;
-        }
-        .carousel-control-prev:hover,
-        .carousel-control-next:hover {
-            opacity: 1;
-        }
-
-        /* Optional: Add a quote icon for flair */
-        .testimonial-quote::before {
-            content: "\201C"; /* Left double quotation mark */
-            font-family: Georgia, serif;
-            font-size: 3em;
-            color: #cccccc;
-            line-height: 0;
-            vertical-align: -0.4em;
-            margin-right: 5px;
-            display: inline-block;
-        }
-        .testimonial-quote::after {
-            content: "\201D"; /* Right double quotation mark */
-            font-family: Georgia, serif;
-            font-size: 3em;
-            color: #cccccc;
-            line-height: 0;
-            vertical-align: -0.4em;
-            margin-left: 5px;
-            display: inline-block;
-        }
-
-        @media (max-width: 768px) {
-            .testimonial-card {
-                padding: 30px;
-                min-height: 300px; /* Adjust height for smaller screens */
-            }
-            .testimonial-quote {
-                font-size: 1.1em;
-            }
-            .carousel-control-prev,
-            .carousel-control-next {
-                display: none; /* Hide arrows on small screens, rely on swipe */
-            }
-        }
-		
-		/* end testimonial*/
-		
-		/* start photo gallery section */
-		
-		.gallery-section {
-            padding: 80px 0;
-            background-color: #ffffff; /* White background */
-        }
-        .gallery-item {
-            overflow: hidden;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
-        .gallery-img {
-            width: 100%;
-            height: 250px; /* Fixed height for uniformity */
-            object-fit: cover; /* Ensures image covers the area without distortion */
-            vertical-align: middle;
-        }
-        .gallery-heading {
-            color: #0b2241; /* Dark blue from your hero section */
-            margin-bottom: 50px;
-        }
-
-        /* Modal Customization */
-        .modal-body {
-            padding: 0; /* Remove padding for the image */
-        }
-        .modal-content {
-            border-radius: 0.5rem;
-        }
-		
-		/* end photo gallery section */
-		
-		/*start contact */
-		
-		/* --- Contact Section --- */
-.contact-section {
-    background-color: #ffffff;
+  background-color: var(--ivory-100);
+}
+.testimonial-card {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 2.6rem 2.2rem;
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.testimonial-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold-500);
+  margin-bottom: 1rem;
+}
+.testimonial-quote {
+  font-size: 1.12rem;
+  color: var(--ink-700);
+  font-style: italic;
+}
+.testimonial-section .carousel-indicators [data-bs-target] {
+  background-color: var(--gold-500);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.testimonial-section .carousel-control-prev-icon,
+.testimonial-section .carousel-control-next-icon {
+  background-color: var(--navy-900);
+  border-radius: 50%;
+  padding: 16px;
 }
 
-/* Map Container Styling */
-.map-container {
-    width: 95%;
-    /* Set a specific height for the map area to match the visual weight of the reference image */
-    height: 350px; 
-    border: 1px solid #e0f2fe; /* Subtle border */
+/* --- Posters & Gallery --- */
+.gallery-section {
+  background-color: var(--ivory-50);
+}
+.gallery-filter-btn {
+  border: 1px solid rgba(13, 27, 47, 0.20);
+  background: #ffffff;
+  color: var(--navy-900);
+  border-radius: 999px;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.gallery-filter-btn.active,
+.gallery-filter-btn:hover {
+  background: var(--navy-900);
+  color: var(--gold-300);
+  border-color: var(--gold-500);
+}
+.gallery-item {
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+}
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.gallery-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+.gallery-item iframe {
+  width: 100%;
+  height: 230px;
+  display: block;
 }
 
-/* Contact Icon Styling */
-.contact-icon {
-    font-size: 2.5rem; /* Large icon size */
-    color: #4a86f7; /* Blue color for the icons */
-    line-height: 1; /* Ensures vertical alignment */
-    /* Add a background shape to the icon if desired, like the image */
-    background-color: #ffffff; /* White background to mimic the floating look */
-    /* If you want a circle or box behind the icon, adjust here: */
-    /* padding: 10px; 
-    border-radius: 50%; 
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.05); */
+.poster-highlight-card {
+  background: linear-gradient(145deg, var(--navy-950), var(--navy-800));
+  border: 1.5px solid rgba(212, 175, 55, 0.50);
+  border-radius: var(--radius-lg);
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
 }
 
-/* Contact text styling to match the image */
-.contact-details h4 {
-    color: #1a2a47; /* Dark blue for titles */
-    font-weight: 700;
+/* --- Contact & Map --- */
+.map-container iframe {
+  width: 100%;
+  height: 390px;
+  border: 0;
+  display: block;
 }
-.contact-details p {
-    color: #6c757d; /* Muted text for details */
+.contact-card-item {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.contact-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--navy-900);
+  color: var(--gold-300);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
 }
 
-/* Responsive adjustments for map height */
+/* --- Pre-footer CTA & Footer --- */
+.cta-gold-band {
+  background: linear-gradient(90deg, #b88b22 0%, #f5dc82 50%, #b88b22 100%);
+  color: var(--navy-950);
+}
+.site-footer-luxury {
+  background-color: var(--navy-950);
+  color: rgba(255, 255, 255, 0.78);
+  border-top: 1px solid rgba(212, 175, 55, 0.30);
+}
+.site-footer-luxury h5 {
+  color: var(--gold-300);
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.05em;
+}
+.site-footer-luxury a {
+  color: rgba(255, 255, 255, 0.80);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.site-footer-luxury a:hover {
+  color: var(--gold-300);
+}
+
+/* --- Forms & Modals --- */
+.form-luxury .form-control,
+.form-luxury .form-select {
+  border: 1px solid rgba(13, 27, 47, 0.18);
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  background-color: #ffffff;
+}
+.form-luxury .form-control:focus,
+.form-luxury .form-select:focus {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.22);
+}
+.modal-header-navy {
+  background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+  color: var(--gold-300);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* --- FAQ Accordion --- */
+.faq-luxury .accordion-item {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 12px !important;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #ffffff;
+}
+.faq-luxury .accordion-button {
+  font-weight: 600;
+  color: var(--navy-900);
+  background: #ffffff;
+}
+.faq-luxury .accordion-button:not(.collapsed) {
+  background: var(--navy-900);
+  color: var(--gold-300);
+  box-shadow: none;
+}
+
 @media (max-width: 991.98px) {
-    .map-container {
-        height: 400px; /* Reduce height on tablets/smaller screens */
-    }
+  .hero-trust-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .collage-tall {
+    height: 260px;
+  }
 }
 @media (max-width: 575.98px) {
-    .map-container {
-        height: 300px; /* Further reduce height on mobile */
-    }
+  .navbar-brand {
+    gap: 0.6rem !important;
+    max-width: calc(100% - 62px);
+  }
+  .navbar-brand img {
+    height: 40px !important;
+    width: 40px !important;
+  }
+  .navbar-brand .brand-title {
+    font-size: 0.92rem;
+  }
+  .navbar-brand .brand-sub {
+    font-size: 0.64rem;
+  }
+  .eyebrow-pill {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
+  .hero-floating-badge {
+    white-space: normal;
+    text-align: center;
+    max-width: calc(100% - 24px);
+    font-size: 0.75rem;
+  }
+  .hero-trust-strip {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .collage-modern {
+    grid-template-columns: 1fr;
+  }
 }
-
-/*end contact section */
-/*start bottom section*/
-/* --- Dream Smile Call-to-Action Section --- */
-.dream-smile-cta {
-    background-color: #fade6d; /* Green color from the image */
-    color: white;
-    padding-top: 2rem !important;
-    padding-bottom: 2rem !important;
-}
-
-/* --- Main Footer Section --- */
-.main-footer {
-    background-color: #e0f2fe; /* Light blue/greenish background from image */
-    color: #1a2a47; /* Default text color for the footer */
-}
-
-.footer-heading {
-    color: #1a2a47; /* Dark blue for footer headings */
-    position: relative;
-    padding-bottom: 8px; /* Space for underline */
-    font-size: 1.25rem; /* H5 size */
-}
-
-.footer-heading::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 40px; /* Length of the underline */
-    height: 2px;
-    background-color: #4a86f7; /* Blue underline color */
-}
-
-.footer-links li a {
-    color: #6c757d !important; /* Muted text for links */
-    line-height: 1.8;
-}
-
-.footer-links li a:hover {
-    color: #4a86f7 !important; /* Blue on hover */
-}
-
-/* App Store Badges */
-.store-badges img {
-    height: 40px; /* Adjust height as needed */
-    object-fit: contain;
-}
-
-/* --- Copyright Bar --- */
-.copyright-bar {
-    background-color: #313d54; /* Dark blue background from the image */
-    color: rgba(255, 255, 255, 0.75) !important;
-}
-
-.copyright-bar a {
-    color: rgba(255, 255, 255, 0.75) !important;
-}
-
-.copyright-bar a:hover {
-    color: white !important;
-}
-
-/*end bottom section*/
-
-/* --- About Us Section --- */
-.about-us-section {
-    background-color: #ffffff; /* White background */
-}
-
-.about-heading {
-    color: #1a2a47; /* Dark blue heading */
-    line-height: 1.2;
-}
-
-/* --- Image Stacking (Left Column) --- */
-.image-col-about {
-    min-height: 600px; /* Ensure enough space for stacked images on desktop */
-    display: flex; /* For centering content vertically if needed */
-    align-items: center;
-    justify-content: center;
-}
-
-.about-image-stack {
-    width: 100%;
-    max-width: 550px; /* Max width for the entire image stack */
-}
-
-.group-doctors-img {
-    position: absolute; /* Stack over each other */
-    top: 0;
-    left: 0;
-    width: 80%; /* Smaller group image */
-    max-width: 400px;
-    z-index: 2; /* On top of the background */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-}
-
-.main-doctor-img {
-    position: absolute; /* Stack over each other */
-    bottom: -50px; /* Adjust vertical position */
-    right: 0;
-    width: 65%; /* Larger main doctor image */
-    max-width: 350px;
-    z-index: 3; /* On top of the group image */
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-}
-
-/* About Feature Icons */
-.about-feature-icon {
-    font-size: 1.5rem;
-    color: #4a86f7; /* Blue color for icons */
-    line-height: 1;
-    background-color: #e0f2fe; /* Light blue background for the icon */
-    padding: 8px;
-    border-radius: 50%;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* About Us Button */
-.about-us-btn {
-    background-color: #f7931e; /* Orange color from the image */
-    border-color: #f7931e;
-    color: white;
-    padding: 0.75rem 2.5rem;
-    font-weight: 500;
-    transition: background-color 0.3s;
-}
-
-.about-us-btn:hover {
-    background-color: #e68010; /* Slightly darker orange on hover */
-    border-color: #e68010;
-}
-
-
-/* Responsive adjustments for image stacking on smaller screens */
-@media (max-width: 991.98px) {
-    .image-col-about {
-        min-height: auto; /* Remove fixed height */
-        margin-bottom: 50px;
-    }
-    .about-image-stack {
-        position: relative;
-        width: 100%; /* Allow stack to fill column */
-        height: 400px; /* Fixed height for the stack on mobile */
-        max-width: none;
-    }
-    .group-doctors-img {
-        position: static; /* Reset positioning */
-        width: 90%;
-        max-width: none;
-        margin: 0 auto;
-        display: block;
-    }
-    .main-doctor-img {
-        position: absolute;
-        bottom: -30px; /* Adjust for mobile */
-        right: 5%;
-        width: 60%;
-        max-width: 250px;
-        transform: translateY(0);
-    }
-    .text-content-about {
-        padding-left: 15px !important; /* Reset padding */
-        padding-right: 15px !important; /* Reset padding */
-        text-align: center; /* Center text on mobile */
-    }
-    .about-feature {
-        justify-content: center; /* Center feature icons/text */
-    }
-    .about-us-btn {
-        margin: 0 auto; /* Center button */
-        display: block;
-        width: fit-content;
-    }
-}
-
-.modal-header {
-            background-color: #007bff; /* Blue header */
-            color: white;
-            border-bottom: none;
-        }
-        .modal-content {
-            border-radius: 10px;
-        }

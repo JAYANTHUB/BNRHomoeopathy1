@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.N.R. Homoeopathy — Hindi Clinic Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #091322;
+      --navy-mid: #10213a;
+      --gold-light: #f7e396;
+      --gold-mid: #d4af37;
+      --gold-dark: #a67c1e;
+      --ivory: #fbf7eb;
+      --muted-ivory: #d7cfbc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #050b14;
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .poster-canvas {
+      width: 1600px;
+      height: 980px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(212, 175, 55, 0.20) 0%, transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(212, 175, 55, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 50% 45%, #132847 0%, #091322 72%, #060d18 100%);
+      color: var(--ivory);
+      padding: 26px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Subtle gold bokeh matching dr-kishor-poster.jpg */
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 227, 150, 0.26), transparent 70%);
+      pointer-events: none;
+      filter: blur(2px);
+    }
+    .bokeh.b1 { width: 150px; height: 150px; top: 38px; right: 270px; opacity: 0.45; }
+    .bokeh.b2 { width: 95px; height: 95px; top: 145px; right: 80px; opacity: 0.55; }
+    .bokeh.b3 { width: 200px; height: 200px; bottom: 80px; left: 410px; opacity: 0.24; }
+    .bokeh.b4 { width: 75px; height: 75px; top: 210px; left: 50px; opacity: 0.35; }
+
+    /* Double gold luxury border */
+    .frame-outer {
+      position: absolute;
+      inset: 12px;
+      border: 2px solid rgba(212, 175, 55, 0.72);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .frame-inner {
+      position: absolute;
+      inset: 19px;
+      border: 1px solid rgba(247, 227, 150, 0.30);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    /* Top Location Banner */
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 12px 9px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.06));
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      color: var(--gold-light);
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .top-tagline {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--muted-ivory);
+    }
+    .top-tagline span {
+      color: var(--gold-light);
+    }
+
+    /* Header Section */
+    .header-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 142px 1fr 370px;
+      align-items: center;
+      gap: 24px;
+      padding: 12px 10px 8px;
+    }
+
+    .logo-wrap {
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 22px rgba(212, 175, 55, 0.28));
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-block h1 {
+      font-family: 'Cinzel', 'Georgia', serif;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #fff3c4 0%, #e7c258 48%, #b9891e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+    }
+    .brand-sub-hi {
+      margin-top: 6px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.4px;
+    }
+    .brand-sub-hi span {
+      color: var(--gold-light);
+    }
+
+    .doctor-badge {
+      background: linear-gradient(145deg, rgba(22, 44, 77, 0.96), rgba(10, 21, 38, 0.98));
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      border-radius: 14px;
+      padding: 14px 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+    .doctor-badge h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+    .doctor-badge .deg {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+    .doctor-badge .reg {
+      font-size: 15px;
+      color: var(--muted-ivory);
+      margin-top: 3px;
+    }
+    .doctor-badge .web {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #091322;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold-mid));
+      padding: 3px 14px;
+      border-radius: 999px;
+    }
+
+    /* Main Content Grid */
+    .main-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 20px;
+      flex: 1;
+      padding: 6px 10px;
+      align-items: stretch;
+    }
+
+    .diseases-panel {
+      background: rgba(9, 20, 36, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .panel-title h3 {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .panel-title span {
+      font-size: 16px;
+      font-weight: 700;
+      color: #091322;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold-mid));
+      padding: 4px 16px;
+      border-radius: 999px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 16px;
+      flex: 1;
+    }
+    .cat-card {
+      background: linear-gradient(145deg, rgba(20, 40, 68, 0.88), rgba(11, 24, 43, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-left: 4px solid var(--gold-mid);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cat-card.wide {
+      grid-column: 1 / -1;
+    }
+    .cat-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+    .cat-list {
+      font-size: 18.5px;
+      line-height: 1.5;
+      font-weight: 500;
+      color: #f9f6ee;
+    }
+
+    .method-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.11);
+      border: 1px dashed rgba(212, 175, 55, 0.48);
+      border-radius: 10px;
+      padding: 9px 14px;
+    }
+
+    /* Right Visual Column: Clean Cropped Portrait of Dr. Kishor Kumar */
+    .visual-panel {
+      background: linear-gradient(180deg, rgba(16, 33, 58, 0.95), rgba(9, 19, 34, 0.98));
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .poster-photo-wrap {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #162e52, #091322);
+    }
+    .poster-photo-wrap img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Isolate clean portrait without clipped left-side/bottom poster text */
+      transform: scale(2.02);
+      transform-origin: 92% 16%;
+      display: block;
+    }
+    .poster-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, #0c1a2e 0%, rgba(12, 26, 46, 0.88) 12%, transparent 32%);
+      pointer-events: none;
+    }
+    .poster-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent 62%, rgba(9, 19, 34, 0.94) 100%);
+      pointer-events: none;
+    }
+    .poster-photo-caption {
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #0b182b, #081220);
+      border-top: 1px solid rgba(212, 175, 55, 0.48);
+      text-align: center;
+    }
+    .poster-photo-caption .tag {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .poster-photo-caption .sub {
+      font-size: 15px;
+      color: var(--muted-ivory);
+      line-height: 1.4;
+    }
+
+    /* Timings & Footer */
+    .timings-strip {
+      position: relative;
+      z-index: 2;
+      margin: 8px 10px 0;
+      background: linear-gradient(90deg, #b88b22 0%, #f5dc82 50%, #b88b22 100%);
+      color: #091322;
+      border-radius: 10px;
+      padding: 9px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 21px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .inline-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .inline-icon svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .footer-bar {
+      position: relative;
+      z-index: 2;
+      margin: 8px 10px 2px;
+      background: rgba(16, 33, 58, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      border-radius: 12px;
+      padding: 11px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .addr {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .addr span {
+      color: var(--gold-light);
+    }
+    .mob-pill {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+      color: #091322;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 6px 20px;
+      border-radius: 10px;
+      white-space: nowrap;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media print {
+      body { background: none; }
+      .poster-canvas { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster-canvas">
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+    <div class="frame-outer"></div>
+    <div class="frame-inner"></div>
+
+    <!-- Top Strip -->
+    <div class="top-bar">
+      <div class="top-pill">✦ आपके चढेवा बाजार में विश्वसनीय होमियोपैथी सेवा ✦</div>
+      <div class="top-tagline">सुरक्षित • प्राकृतिक • <span>बिना साइड इफेक्ट जड़ से इलाज</span></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header-row">
+      <div class="logo-wrap">
+        <img src="logo/logo.png" alt="B.N.R. Homoeopathy Logo" />
+      </div>
+
+      <div class="brand-block">
+        <h1>B.N.R. HOMOEOPATHY</h1>
+        <div class="brand-sub-hi">बी.एन.आर. होमियोपैथी क्लिनिक &nbsp;•&nbsp; <span>मानवता की सेवा में समर्पित</span></div>
+      </div>
+
+      <div class="doctor-badge">
+        <h2>Dr. Kishor Kumar</h2>
+        <div class="deg">BHMS (GHMCH) • Homoeopathic Physician</div>
+        <div class="reg">Reg. No.: H0088</div>
+        <div class="web">www.bnrhomoeopathy.com</div>
+      </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="main-grid">
+      <div class="diseases-panel">
+        <div class="panel-title">
+          <h3>✦ हमारे यहाँ उपलब्ध प्रमुख उपचार ✦</h3>
+          <span>व्यक्तिगत परामर्श एवं औषधि</span>
+        </div>
+
+        <div class="category-grid">
+          <div class="cat-card">
+            <div class="cat-title">◆ सिर, नस एवं बुखार संबंधी रोग</div>
+            <div class="cat-list">सर दर्द (माईग्रेन), साइनस, मानसिक रोग, चिंता व अनिद्रा, मलेरिया, टाईफाइड, बुखार</div>
+          </div>
+
+          <div class="cat-card">
+            <div class="cat-title">◆ त्वचा, बाल एवं एलर्जी रोग</div>
+            <div class="cat-list">एलर्जी, एक्जिमा, सोरायसिस, चेहरे में सफेद दाग, झाईं पड़ना, खाज-खुजली, मस्सा (ऐला)</div>
+          </div>
+
+          <div class="cat-card">
+            <div class="cat-title">◆ पेट, पथरी एवं बवासीर</div>
+            <div class="cat-list">गैस व पेट संबंधी रोग, किडनी स्टोन (पथरी), गॉल स्टोन (पित्त की पथरी), अपेंडिक्स दर्द, हर्निया, बवासीर, खूनी बवासीर, पीलिया</div>
+          </div>
+
+          <div class="cat-card">
+            <div class="cat-title">◆ स्त्री, पुरुष एवं शिशु रोग</div>
+            <div class="cat-list">स्त्री संबंधी रोग, महीने में गड़बड़ी, सफेद धात, बच्चेदानी में घाव व मांस बढ़ना, पुरुष संबंधी रोग (धात), पेशाब में जलन, हाइड्रोसील, शिशु रोग</div>
+          </div>
+
+          <div class="cat-card wide">
+            <div class="cat-title">◆ जोड़, हड्डी एवं हार्मोनल रोग</div>
+            <div class="cat-list">गठिया, वात, जोड़ों व कमर का दर्द, थायरॉइड एवं सभी पुराने व जटिल रोगों का सम्पूर्ण होमियोपैथिक उपचार।</div>
+          </div>
+        </div>
+
+        <div class="method-note">
+          ✦ इत्यादि सभी रोगों का इलाज बिना ऑपरेशन, सुरक्षित होमियोपैथी पद्धति के द्वारा किया जाता है। ✦
+        </div>
+      </div>
+
+      <div class="visual-panel">
+        <div class="poster-photo-wrap">
+          <img src="images/doctors/dr-kishor-poster.jpg" alt="Dr. Kishor Kumar - B.N.R. Homoeopathy" />
+        </div>
+        <div class="poster-photo-caption">
+          <div class="tag">नोट : बिना साइड-इफेक्ट जड़ से इलाज</div>
+          <div class="sub">जटिल एवं पुराने रोगों के लिए व्यक्तिगत केस-टेकिंग व परामर्श</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timings -->
+    <div class="timings-strip">
+      <span class="inline-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        मरीज देखने का समय : सुबह 09:00 से 01:00 तक &nbsp;|&nbsp; दोपहर 02:00 से 07:00 तक
+      </span>
+      <span>सोमवार से शनिवार</span>
+    </div>
+
+    <!-- Address & Phone -->
+    <div class="footer-bar">
+      <div class="addr">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f7e396" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>पता :</span> मेन चौक चढेवा, कसियाडीह, सरिया, गिरिडीह (झारखण्ड) - 825322
+      </div>
+      <div class="mob-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#091322" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Mob.: 7004370672, 8709438009
+      </div>
+    </div>
+  </div>
+</body>
+</html>

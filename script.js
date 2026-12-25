@@ -1,72 +1,119 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const sliderBackground = document.getElementById('slider-background');
-    const slideTextElement = document.getElementById('slide-text');
-    const prevButton = document.getElementById('prevSlide');
-    const nextButton = document.getElementById('nextSlide');
-    let currentSlideIndex = 0;
+/**
+ * B.N.R. HOMOEOPATHY — Interactive UI Scripts
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Dynamic copyright year
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
 
-    // 1. Define your slider images and corresponding text
-    // IMPORTANT: Replace 'image1.jpg', 'image2.jpg', etc., with your actual file paths
-    const slides = [
-        { 
-            image: 'placeholder-mountain.jpg', // The original image
-            text: 'Akriti Orthopedic Clinic & Research Centre, Dhanbad'
-        },
-        { 
-            image: 'image2.jpg', // ADD YOUR SECOND IMAGE HERE
-            text: 'Advanced treatment for joint and bone disorders'
-        },
-        { 
-            image: 'image3.jpg', // ADD YOUR THIRD IMAGE HERE
-            text: 'Homeopathic solutions for chronic pain relief'
-        }
-        // Add more slide objects here
-    ];
+  // 2. Gallery lightbox modal
+  const imageModal = document.getElementById('imageModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalCaption = document.getElementById('modalCaption');
 
-    // Function to update the UI based on the currentSlideIndex
-    function updateSlider() {
-        // Update background image
-        sliderBackground.style.backgroundImage = `url('${slides[currentSlideIndex].image}')`;
-        
-        // Update dynamic text
-        slideTextElement.textContent = slides[currentSlideIndex].text;
-    }
+  if (imageModal && modalImage) {
+    imageModal.addEventListener('show.bs.modal', (event) => {
+      const opener = event.relatedTarget;
+      if (!opener) return;
 
-    // Initialize the slider with the first slide
-    updateSlider();
+      const imageUrl = opener.getAttribute('data-bs-image-url') || '';
+      const imgInside = opener.querySelector('img');
+      const caption =
+        opener.getAttribute('data-bs-caption') ||
+        (imgInside ? imgInside.getAttribute('alt') : '') ||
+        'B.N.R. Homoeopathy Clinic';
 
-    // 2. Navigation Logic for Next Button
-    nextButton.addEventListener('click', function() {
-        currentSlideIndex = (currentSlideIndex + 1) % slides.length; // Loop back to 0 when reaching the end
-        updateSlider();
+      modalImage.src = imageUrl;
+      modalImage.alt = caption;
+      if (modalCaption) {
+        modalCaption.textContent = caption;
+      }
     });
+  }
 
-    // 3. Navigation Logic for Previous Button
-    prevButton.addEventListener('click', function() {
-        // Go back one, or loop to the last slide if currently at 0
-        currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
-        updateSlider();
-    });
-});
+  // 3. Gallery filter pills
+  const filterButtons = document.querySelectorAll('[data-gallery-filter]');
+  const galleryItems = document.querySelectorAll('[data-gallery-category]');
 
-// photo gallery start scripts
+  if (filterButtons.length && galleryItems.length) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-gallery-filter');
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
 
-const imageModal = document.getElementById('imageModal');
-        const modalImage = document.getElementById('modalImage');
-        const modalCaption = document.getElementById('modalCaption');
-        
-        // Listen for when the modal is about to be shown
-        imageModal.addEventListener('show.bs.modal', event => {
-            // Get the link element that triggered the modal
-            const opener = event.relatedTarget; 
-            
-            // Extract the data attributes from the trigger link
-            const imageUrl = opener.getAttribute('data-bs-image-url');
-            const imageCaption = opener.getAttribute('alt'); // Use the alt text as the caption
-            
-            // Update the modal content
-            modalImage.src = imageUrl;
-            modalCaption.textContent = imageCaption;
+        galleryItems.forEach((item) => {
+          const cat = item.getAttribute('data-gallery-category');
+          const show = target === 'all' || cat === target;
+          item.classList.toggle('d-none', !show);
         });
-		
-		// end photo gallery
+      });
+    });
+  }
+
+  // 4. WhatsApp Appointment & Contact Form Handler (static-site friendly)
+  function attachWhatsAppForm(formId, feedbackId, isAppointment) {
+    const form = document.getElementById(formId);
+    const feedback = document.getElementById(feedbackId);
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = (data.get('name') || '').toString().trim();
+      const phone = (data.get('phone') || '').toString().trim();
+      const email = (data.get('email') || '').toString().trim();
+      const date = (data.get('date') || '').toString().trim();
+      const time = (data.get('time') || '').toString().trim();
+      const type = (data.get('type') || '').toString().trim();
+      const message = (data.get('message') || '').toString().trim();
+
+      const lines = isAppointment
+        ? [
+            'Hello Dr. Kishor Kumar (B.N.R. Homoeopathy),',
+            'I would like to book an appointment:',
+            `Name: ${name}`,
+            `Phone: ${phone}`,
+            email ? `Email: ${email}` : '',
+            type ? `Visit Type: ${type}` : '',
+            date ? `Preferred Date: ${date}` : '',
+            time ? `Preferred Time: ${time}` : '',
+            message ? `Concern: ${message}` : '',
+          ].filter(Boolean)
+        : [
+            'Hello B.N.R. Homoeopathy Clinic,',
+            `Name: ${name}`,
+            phone ? `Phone: ${phone}` : '',
+            email ? `Email: ${email}` : '',
+            `Message: ${message}`,
+          ].filter(Boolean);
+
+      const waUrl = `https://wa.me/917004370672?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      if (feedback) {
+        feedback.innerHTML = `
+          <div class="alert border-0 shadow-sm mt-3" style="background:#f5efe0;color:#0d1b2f;border-left:4px solid #d4af37 !important;">
+            <div class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Request Ready to Send</div>
+            <p class="small mb-2">Click below to confirm directly with Dr. Kishor Kumar on WhatsApp or call +91 7004370672.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-gold">
+                <i class="bi bi-whatsapp me-1"></i> Send on WhatsApp
+              </a>
+              <a href="tel:+917004370672" class="btn btn-sm btn-navy">
+                <i class="bi bi-telephone me-1"></i> Call Clinic
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      window.open(waUrl, '_blank', 'noopener');
+    });
+  }
+
+  attachWhatsAppForm('appointment-form', 'appointment-feedback', true);
+  attachWhatsAppForm('quickBookingForm', 'quick-booking-feedback', true);
+  attachWhatsAppForm('contact-form', 'contact-feedback', false);
+});
