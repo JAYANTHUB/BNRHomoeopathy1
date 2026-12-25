@@ -72,11 +72,11 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero Section with Auto-Sliding Full-View Poster Carousel -->
   <header class="hero-luxury">
     <div class="container">
       <div class="row align-items-center g-4 g-lg-5">
-        <div class="col-lg-7">
+        <div class="col-lg-5 order-2 order-lg-1">
           <span class="eyebrow-pill on-dark mb-3">
             <i class="bi bi-stars"></i> Holistic Classical Homoeopathy • Giridih
           </span>
@@ -113,9 +113,103 @@
           </div>
         </div>
 
-        <div class="col-lg-5">
+        <div class="col-lg-7 order-1 order-lg-2 mb-3 mb-lg-0">
           <div class="hero-poster-frame">
-            <img src="images/doctors/dr-kishor-poster.jpg" alt="Dr. Kishor Kumar — B.N.R. Homoeopathy Physician Poster" />
+            <div id="topPosterCarousel" class="carousel slide poster-carousel-stage" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="hover">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <a href="#" class="text-decoration-none d-block" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image-url="images/posters/bnr-hindi-poster.png" data-bs-caption="Official Hindi Clinic Poster — B.N.R. Homoeopathy">
+                    <div class="poster-slide-box">
+                      <img src="images/posters/bnr-hindi-poster.png" alt="B.N.R. Homoeopathy Official Hindi Poster" />
+                    </div>
+                  </a>
+                  <div class="poster-slide-caption">
+                    <span><i class="bi bi-images me-1"></i> Official Hindi Clinic Poster (Full View)</span>
+                    <a href="poster-hindi.html" target="_blank" rel="noopener" class="text-gold text-decoration-none fw-semibold">Print View <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                  </div>
+                </div>
+
+                <div class="carousel-item">
+                  <a href="#" class="text-decoration-none d-block" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image-url="images/doctors/dr-kishor-poster.jpg" data-bs-caption="Dr. Kishor Kumar — Official Clinic Poster">
+                    <div class="poster-slide-box">
+                      <img src="images/doctors/dr-kishor-poster.jpg" alt="Dr. Kishor Kumar — B.N.R. Homoeopathy Physician Poster" />
+                    </div>
+                  </a>
+                  <div class="poster-slide-caption">
+                    <span><i class="bi bi-person-badge me-1"></i> Dr. Kishor Kumar • BHMS (GHMCH)</span>
+                    <span class="small text-white-50">Click poster to zoom</span>
+                  </div>
+                </div>
+
+                <div class="carousel-item">
+                  <a href="#" class="text-decoration-none d-block" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image-url="images/doctors/about_doctor.jpg" data-bs-caption="B.N.R. Homoeopathy Clinic Overview Banner">
+                    <div class="poster-slide-box">
+                      <img src="images/doctors/about_doctor.jpg" alt="Dr. Kishor Kumar Clinic Overview Poster" />
+                    </div>
+                  </a>
+                  <div class="poster-slide-caption">
+                    <span><i class="bi bi-hospital me-1"></i> Complete Holistic Health Care</span>
+                    <span class="small text-white-50">Click poster to zoom</span>
+                  </div>
+                </div>
+
+                <div class="carousel-item">
+                  <a href="#" class="text-decoration-none d-block" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image-url="images/gallery/k3.jpg" data-bs-caption="Benefits of Homoeopathic Medicine">
+                    <div class="poster-slide-box">
+                      <img src="images/gallery/k3.jpg" alt="Benefits of Homoeopathic Medicine Poster" />
+                    </div>
+                  </a>
+                  <div class="poster-slide-caption">
+                    <span><i class="bi bi-flower1 me-1"></i> Benefits of Homoeopathic Medicine</span>
+                    <span class="small text-white-50">Click poster to zoom</span>
+                  </div>
+                </div>
+
+                <div class="carousel-item">
+                  <a href="#" class="text-decoration-none d-block" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image-url="images/gallery/k5.jpg" data-bs-caption="Natural Healing with Homoeopathic Medicine">
+                    <div class="poster-slide-box">
+                      <img src="images/gallery/k5.jpg" alt="Natural Healing Homoeopathic Medicine Poster" />
+                    </div>
+                  </a>
+                  <div class="poster-slide-caption">
+                    <span><i class="bi bi-heart-pulse me-1"></i> Natural Healing • Minimal Side Effects</span>
+                    <span class="small text-white-50">Click poster to zoom</span>
+                  </div>
+                </div>
+
+                <div class="carousel-item">
+                  <a href="#" class="text-decoration-none d-block" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-image-url="images/gallery/G001.jpg" data-bs-caption="B.N.R. Homoeopathy — Chadhewa, Suriya, Giridih">
+                    <div class="poster-slide-box">
+                      <img src="images/gallery/G001.jpg" alt="B.N.R. Homoeopathy Grand Opening Poster" />
+                    </div>
+                  </a>
+                  <div class="poster-slide-caption">
+                    <span><i class="bi bi-award me-1"></i> B.N.R. Homoeopathy • Est. 2025</span>
+                    <span class="small text-white-50">Click poster to zoom</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="carousel-control-prev" type="button" data-bs-target="#topPosterCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous poster</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#topPosterCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next poster</span>
+              </button>
+
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#topPosterCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Hindi Poster"></button>
+                <button type="button" data-bs-target="#topPosterCarousel" data-bs-slide-to="1" aria-label="Doctor Poster"></button>
+                <button type="button" data-bs-target="#topPosterCarousel" data-bs-slide-to="2" aria-label="Clinic Overview"></button>
+                <button type="button" data-bs-target="#topPosterCarousel" data-bs-slide-to="3" aria-label="Benefits Poster"></button>
+                <button type="button" data-bs-target="#topPosterCarousel" data-bs-slide-to="4" aria-label="Natural Healing Poster"></button>
+                <button type="button" data-bs-target="#topPosterCarousel" data-bs-slide-to="5" aria-label="Est 2025 Poster"></button>
+              </div>
+            </div>
+          </div>
+          <div class="text-center">
             <div class="hero-floating-badge">
               <i class="bi bi-clock me-1"></i> Mon–Sat: 09:00–01:00 &amp; 02:00–07:00
             </div>

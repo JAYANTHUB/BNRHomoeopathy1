@@ -8,6 +8,29 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  // 1b. Explicit auto-start for top poster carousel (with fallback if Bootstrap JS is unavailable)
+  const topPosterEl = document.getElementById('topPosterCarousel');
+  if (topPosterEl) {
+    if (window.bootstrap && window.bootstrap.Carousel) {
+      const posterCarousel = window.bootstrap.Carousel.getOrCreateInstance(topPosterEl, {
+        interval: 4000,
+        ride: 'carousel',
+        pause: 'hover',
+        wrap: true,
+      });
+      posterCarousel.cycle();
+    } else {
+      const slides = topPosterEl.querySelectorAll('.carousel-item');
+      let idx = 0;
+      setInterval(() => {
+        if (!slides.length) return;
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
+      }, 4000);
+    }
+  }
+
   // 2. Gallery lightbox modal
   const imageModal = document.getElementById('imageModal');
   const modalImage = document.getElementById('modalImage');
